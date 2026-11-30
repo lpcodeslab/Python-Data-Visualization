@@ -3,11 +3,13 @@ Data analysis and visualization using Python, Pandas, Matplotlib, and Seaborn. I
 
 # 1) Loading the Taxis Dataset
 import pandas as pd
+
 import numpy as np
+
 import seaborn as sns
 
-# Load the Taxis dataset
 df = sns.load_dataset("taxis")
+
 df
 
 # 2) Handling Missing Values
@@ -19,36 +21,30 @@ df
 
 # Check missing values
 print("\nMissing Values Before Cleaning:")
+
 print(df.isnull().sum())
 
 # Identify numerical columns
 numerical_cols = df.select_dtypes(include=np.number).columns
 
 # Handle missing numerical values using median
-for col in numerical_cols:
-    df[col] = df[col].fillna(df[col].median())
+for col in numerical_cols:df[col] = df[col].fillna(df[col].median())
 
 # Identify categorical columns
-categorical_cols = df.select_dtypes(
-    include=['object', 'category', 'str']
-).columns
+categorical_cols = df.select_dtypes(include=['object', 'category', 'str']).columns
 
 # Handle missing categorical values using mode
-for col in categorical_cols:
-    if df[col].isnull().any():
-        df[col] = df[col].fillna(df[col].mode()[0])
+for col in categorical_cols:if df[col].isnull().any():df[col] = df[col].fillna(df[col].mode()[0])
 
 # Handle missing datetime values
-datetime_cols = df.select_dtypes(
-    include=['datetime64[ns]']
-).columns
-
+datetime_cols = df.select_dtypes(include=['datetime64[ns]']).columns 
 for col in datetime_cols:
     if df[col].isnull().any():
         df[col] = df[col].fillna(df[col].mode()[0])
 
 # Check missing values after cleaning
 print("\nMissing Values After Cleaning:")
+
 print(df.isnull().sum())
 
 
@@ -112,11 +108,15 @@ borough_fare.plot(
 )
 
 plt.title('Total Fare by Pickup Borough')
+
 plt.xlabel('Pickup Borough')
+
 plt.ylabel('Total Fare')
+
 plt.xticks(rotation=45)
 
 plt.tight_layout()
+
 plt.show()
 
 # ★ Pie Chart
@@ -157,11 +157,15 @@ plt.hist(
 )
 
 plt.title('Distribution of Taxi Trip Distance')
+
 plt.xlabel('Distance')
+
 plt.ylabel('Frequency')
 
 plt.grid(axis='y', alpha=0.3)
+
 plt.tight_layout()
+
 plt.show()
 
 # ★ Box Plot – Tip Amount by Pickup Borough
@@ -178,12 +182,17 @@ df.boxplot(
 )
 
 plt.title('Distribution of Tips by Pickup Borough')
+
 plt.suptitle('')
+
 plt.xlabel('Pickup Borough')
+
 plt.ylabel('Tip Amount')
 
 plt.xticks(rotation=45)
+
 plt.tight_layout()
+
 plt.show()
 
 # 4) Visualizations using Seaborn:
@@ -198,11 +207,15 @@ sns.countplot(
 )
 
 plt.title('Number of Trips by Pickup Borough')
+
 plt.xlabel('Pickup Borough')
+
 plt.ylabel('Number of Trips')
 
 plt.xticks(rotation=45)
+
 plt.tight_layout()
+
 plt.show()
 
 # ★ Scatter Plot – Distance vs Fare
@@ -221,10 +234,13 @@ sns.scatterplot(
 )
 
 plt.title('Relationship Between Distance and Fare')
+
 plt.xlabel('Distance')
+
 plt.ylabel('Fare')
 
 plt.tight_layout()
+
 plt.show()
 
 # ★ Heatmap – Correlation Between Numerical Variables
@@ -253,6 +269,7 @@ sns.heatmap(
 plt.title('Correlation Heatmap of Taxi Dataset')
 
 plt.tight_layout()
+
 plt.show()
 
 # ★ Pair Plot – Pairwise Relationships
@@ -306,8 +323,11 @@ sns.violinplot(
 )
 
 plt.title('Fare Distribution by Payment Method')
+
 plt.xlabel('Payment Method')
+
 plt.ylabel('Fare')
 
 plt.tight_layout()
+
 plt.show()
