@@ -53,8 +53,6 @@ print(df.isnull().sum())
 
 Code for Plotting a line chart to visualize the fare over time, using the pickup timestamp as the x-axis and fare as the y-axis. The pickup column is converted to a datetime format before plotting.
 
-  # Line Chart – Fare Over Time
-
 import matplotlib.pyplot as plt
 
 # Convert pickup column to datetime
